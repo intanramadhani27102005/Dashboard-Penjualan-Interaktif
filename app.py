@@ -3,66 +3,115 @@ import pandas as pd
 import altair as alt
 
 # =======================
-#        CUSTOM CSS
+#        CUSTOM CSS PREMIUM
 # =======================
 css = """
 <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
 body {
-    background: linear-gradient(135deg, #0f0f0f, #2c2c2c);
+    background: linear-gradient(135deg, #0d0d0f, #1a1a1d, #232326);
     color: #ffffff;
     font-family: 'Poppins', sans-serif;
 }
 
-.block-container {
-    padding-top: 2rem;
+/* MAIN CONTAINER */
+.main-container {
+    padding: 20px !important;
 }
 
-.css-1d391kg, .css-12oz5g7, .stDataFrame {
-    background: rgba(255, 255, 255, 0.06) !important;
-    backdrop-filter: blur(12px) !important;
-    border-radius: 18px !important;
-    padding: 25px !important;
-    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.4) !important;
-}
-
+/* HEADER TITLE */
 h1 {
-    color: #ffce56;
+    text-align: center;
+    font-size: 42px !important;
     font-weight: 800;
-    text-shadow: 2px 2px 10px rgba(255, 206, 86, 0.5);
+    color: #FFD86F;
+    letter-spacing: 1px;
+    text-shadow: 0px 0px 10px rgba(255, 216, 111, 0.7);
+    margin-bottom: 5px;
 }
 
+/* SUBHEADERS */
+h2, h3, h4 {
+    color: #FFEF9F;
+    font-weight: 600;
+    margin-top: 20px !important;
+}
+
+/* CARD EFFECT */
+.stDataFrame, .css-1d391kg, .css-12oz5g7 {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(14px) !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    box-shadow: 0px 0px 25px rgba(255, 216, 111, 0.15) !important;
+    transition: 0.3s ease;
+}
+
+.stDataFrame:hover, .css-1d391kg:hover, .css-12oz5g7:hover {
+    box-shadow: 0px 0px 35px rgba(255, 216, 111, 0.3) !important;
+}
+
+/* BUTTON PREMIUM */
 .stButton>button {
-    background: linear-gradient(135deg, #ffce56, #ff9f1c);
+    background: linear-gradient(135deg, #FFD86F, #FFAE42);
     color: black;
-    font-weight: bold;
+    font-weight: 600;
     border-radius: 12px;
-    padding: 10px 20px;
+    padding: 12px 22px;
     border: none;
     transition: 0.2s;
 }
 .stButton>button:hover {
-    transform: scale(1.05);
-    box-shadow: 0px 4px 14px rgba(255, 206, 86, 0.7);
+    transform: scale(1.07);
+    box-shadow: 0px 0px 14px rgba(255, 200, 80, 0.8);
 }
 
-.sidebar .sidebar-content {
-    background-color: #161616 !important;
+/* SIDEBAR */
+[data-testid="stSidebar"] {
+    background: rgba(255,255,255,0.05) !important;
+    backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(255,255,255,0.1);
 }
 
-.dataframe {
-    color: white !important;
+.sidebar-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #FFD86F;
+    text-align: center;
+    margin-bottom: 10px;
 }
+
+/* FOOTER */
+.footer-text {
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
 </style>
 """
 
 st.markdown(css, unsafe_allow_html=True)
 
 # =======================
+#        SIDEBAR MENU
+# =======================
+st.sidebar.markdown("<div class='sidebar-title'>✨ MENU</div>", unsafe_allow_html=True)
+st.sidebar.info("Unggah file CSV untuk melihat dashboard.")
+
+# =======================
 #        TITLE
 # =======================
-st.title("📊 Dashboard Penjualan Interaktif (Mewah & Elegan)")
+st.title("📊 Dashboard Penjualan Interaktif Premium")
 
-st.write("Upload dataset penjualan kamu dalam bentuk **CSV**, dan dashboard akan otomatis dibuat dengan visual interaktif & filter lengkap.")
+st.write("""<p style='text-align:center;font-size:18px;opacity:0.8;'>
+Aplikasi visual analisis penjualan dengan desain modern, interaktif, dan elegan.
+</p>""", unsafe_allow_html=True)
 
 # =======================
 #       UPLOAD FILE
@@ -80,7 +129,7 @@ if uploaded_file:
             pass
 
     st.subheader("📄 Preview Data")
-    st.dataframe(df)
+    st.dataframe(df, use_container_width=True)
 
     # =======================
     #       FILTER AREA
@@ -109,10 +158,9 @@ if uploaded_file:
     # =======================
     #     VISUALIZATION
     # =======================
-    st.subheader("📈 Grafik Penjualan Interaktif")
+    st.subheader("📈 Grafik Penjualan Interaktif (Line Chart)")
 
     if numeric_cols and date_cols:
-        # --- Line Chart ---
         line_chart = (
             alt.Chart(df)
             .mark_line(point=True)
@@ -122,14 +170,16 @@ if uploaded_file:
                 tooltip=[date_col, value_col]
             )
             .interactive()
-            .properties(width="container", height=400)
+            .properties(width="container", height=380)
         )
         st.altair_chart(line_chart, use_container_width=True)
 
-    # --- Bar Chart ---
+    # =======================
+    #       BAR CHART
+    # =======================
     st.subheader("📊 Grafik Bar Penjualan")
 
-    bar_col = st.selectbox("Pilih Kolom untuk Bar Chart", numeric_cols)
+    bar_col = st.selectbox("Pilih Kolom Bar Chart", numeric_cols)
 
     bar_chart = (
         alt.Chart(df)
@@ -138,9 +188,9 @@ if uploaded_file:
             x=alt.X(date_col, title="Tanggal"),
             y=alt.Y(bar_col, title="Nilai"),
             tooltip=[date_col, bar_col],
-            color=alt.value("#ffce56")
+            color=alt.value("#FFD86F")
         )
-        .properties(width="container", height=400)
+        .properties(width="container", height=380)
     )
     st.altair_chart(bar_chart, use_container_width=True)
 
@@ -151,9 +201,17 @@ if uploaded_file:
 
     col1, col2, col3 = st.columns(3)
 
-    col1.metric("Total Penjualan", f"{df[numeric_cols].sum()[0]:,.0f}")
-    col2.metric("Rata-rata", f"{df[numeric_cols].mean()[0]:,.0f}")
-    col3.metric("Jumlah Data", len(df))
+    col1.metric("💰 Total Penjualan", f"{df[numeric_cols].sum()[0]:,.0f}")
+    col2.metric("📉 Rata-rata", f"{df[numeric_cols].mean()[0]:,.0f}")
+    col3.metric("📦 Jumlah Data", len(df))
 
 else:
-    st.info("Silakan upload file CSV terlebih dahulu untuk memulai dashboard.")
+    st.info("Silakan upload file CSV untuk memulai dashboard.")
+
+# =======================
+#        FOOTER
+# =======================
+st.markdown(
+    "<div class='footer-text'>✨ Dashboard by Intan x Streamlit • 2025</div>",
+    unsafe_allow_html=True
+)
